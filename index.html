@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Level Hit — Studio de jeux mobiles</title>
-    <meta name="description" content="Level Hit, studio indépendant de jeux mobiles : Round Pop Bubble.">
+    <meta name="description" content="Level Hit, studio indépendant de jeux mobiles : Paintleon, Round Pop Bubble.">
     <meta name="theme-color" content="#110e1c">
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
@@ -19,7 +19,7 @@
     <header id="mainHeader">
         <div class="container hud">
             <a class="hud-logo" href="/index.html"><img src="/images/levelhit-logo.webp" alt="Level Hit"></a>
-            <div class="hud-status mono"><span class="dot"></span><span data-i18n="hudSelect">Choisis ton jeu</span><span class="pager" aria-hidden="true"><i class="is-active"></i></span></div>
+            <div class="hud-status mono"><span class="dot"></span><span data-i18n="hudSelect">Choisis ton jeu</span><span class="pager" aria-hidden="true"><i class="is-active"></i><i></i></span></div>
             <div class="hud-right">
                 <a class="hud-link mono" href="/index.html#games" data-i18n="navGames">Jeux</a>
                 <a class="hud-link mono" href="/index.html#studio" data-i18n="navStudio">Studio</a>
@@ -35,7 +35,28 @@
     <main>
         <section id="games">
             <div class="stages">
-            <article class="stage theme-rpb is-active" id="round-pop-bubble" data-stage>
+            <article class="stage theme-pl is-active" id="paintleon" data-stage>
+                <div class="aurora"></div>
+                <div class="container stage-inner">
+                    <div class="stage-text">
+                        <p class="stage-label mono"><span class="badge mono" data-i18n="featured">À la une</span></p>
+                        <h2 class="stage-title display">Paintleon</h2>
+                        <p class="stage-genre mono" data-i18n="genrePl"></p>
+                        <p class="stage-desc" data-i18n="plShort"></p>
+                        <div class="stage-actions">
+                            <a class="btn-start" href="/paintleon.html" data-i18n="seeGame">Voir le jeu</a>
+                            <div class="store-buttons">
+                                <a class="store-btn" href="https://apps.apple.com/app/id6836094113"><small data-i18n="storeApple">Télécharger dans l'</small><strong>App Store</strong></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stage-visual portrait">
+                        <div class="screen main float"><img src="/images/paintleon/hero.webp" alt="Paintleon"></div>
+                        <div class="screen sub float delay"><img src="/images/paintleon/alt.webp" alt=""></div>
+                    </div>
+                </div>
+            </article>
+            <article class="stage theme-rpb" id="round-pop-bubble" data-stage>
                 <div class="aurora"></div>
                 <div class="container stage-inner">
                     <div class="stage-text">
@@ -64,7 +85,14 @@
                 <div class="container level-select-inner">
                     <button class="level-arrow" data-step="-1" aria-label="Previous game">◀</button>
                     <div class="levels">
-                <button class="level is-active" data-level="0" aria-controls="round-pop-bubble">
+                <button class="level is-active" data-level="0" aria-controls="paintleon">
+                    <img src="/images/paintleon/icon.webp" alt="">
+                    <span class="level-meta">
+                        <span class="mono" data-i18n="genrePl"></span>
+                        <span class="level-name">Paintleon</span>
+                    </span>
+                </button>
+                <button class="level" data-level="1" aria-controls="round-pop-bubble">
                     <img src="/images/roundpopbubble/icon.webp" alt="">
                     <span class="level-meta">
                         <span class="mono" data-i18n="genreRpb"></span>
@@ -84,7 +112,7 @@
                 <p class="credits-intro reveal"><span data-i18n="studioText1"></span> <span data-i18n="studioText2"></span></p>
 
                 <div class="credits-list reveal">
-                    <div class="credit"><span class="mono" data-i18n="roleGames">Jeux</span><span class="credit-value credit-games"><a href="/round-pop-bubble.html">Round Pop Bubble</a></span></div>
+                    <div class="credit"><span class="mono" data-i18n="roleGames">Jeux</span><span class="credit-value credit-games"><a href="/paintleon.html">Paintleon</a><a href="/round-pop-bubble.html">Round Pop Bubble</a></span></div>
                     <div class="credit"><span class="mono" data-i18n="rolePlatforms">Plateformes</span><span class="credit-value"><span class="case">iOS</span> · Android</span></div>
                     <div class="credit"><span class="mono" data-i18n="roleLanguages">Langues</span><span class="credit-value">Français · English</span></div>
                     <div class="credit"><span class="mono" data-i18n="rolePrice">Prix</span><span class="credit-value" data-i18n="valuePrice">100 % gratuit</span></div>

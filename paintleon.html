@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Paintleon — Level Hit</title>
+    <meta name="description" content="Paintleon : tire les pinceaux dans le bon ordre et reproduis le modèle.">
+    <meta name="theme-color" content="#110e1c">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+    <link rel="preload" href="/fonts/display-black.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="/css/site.css">
+</head>
+
+<body class="theme-pl">
+    <header id="mainHeader">
+        <div class="container hud">
+            <a class="hud-logo" href="/index.html"><img src="/images/levelhit-logo.webp" alt="Level Hit"></a>
+            <div class="hud-status mono"><span class="dot"></span>Paintleon</div>
+            <div class="hud-right">
+                <a class="hud-link mono" href="/index.html#games" data-i18n="navGames">Jeux</a>
+                <a class="hud-link mono" href="/index.html#studio" data-i18n="navStudio">Studio</a>
+                <a class="hud-link mono" href="/index.html#contact" data-i18n="navContact">Contact</a>
+                <div class="lang-switch" role="group" aria-label="Language">
+                    <button data-lang="fr" onclick="setLanguage('fr')">FR</button>
+                    <button data-lang="en" onclick="setLanguage('en')">EN</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="stage single theme-pl">
+            <div class="aurora"></div>
+            <div class="container stage-inner">
+                <div class="stage-text">
+                    <p class="stage-label mono"><a class="back-menu" href="/index.html#games" data-i18n="backMenu">◀ Menu</a> <span class="badge mono" data-i18n="featured">À la une</span></p>
+                    <h1 class="stage-title display">Paintleon</h1>
+                    <p class="stage-genre mono" data-i18n="genrePl"></p>
+                    <p class="stage-desc" data-i18n="plDescription"></p>
+                    <div class="store-buttons">
+                        <a class="store-btn" href="https://apps.apple.com/app/id6836094113"><small data-i18n="storeApple">Télécharger dans l'</small><strong>App Store</strong></a>
+                    </div>
+                </div>
+                <div class="stage-visual portrait">
+                    <div class="screen main float"><img src="/images/paintleon/hero.webp" alt="Paintleon"></div>
+                    <div class="screen sub float delay"><img src="/images/paintleon/alt.webp" alt=""></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="pause">
+            <div class="container pause-grid">
+                <div class="pause-head reveal">
+                    <p class="mono">❚❚ <span data-i18n="plFeatureTitle"></span></p>
+                    <h2 class="display" data-i18n="plFeatureDescription"></h2>
+                </div>
+                <ol class="menu-list">
+                        <li class="reveal">
+                            <span class="mono">01</span>
+                            <h3 data-i18n="plFeature1Title"></h3>
+                            <p data-i18n="plFeature1Description"></p>
+                        </li>
+                        <li class="reveal">
+                            <span class="mono">02</span>
+                            <h3 data-i18n="plFeature2Title"></h3>
+                            <p data-i18n="plFeature2Description"></p>
+                        </li>
+                        <li class="reveal">
+                            <span class="mono">03</span>
+                            <h3 data-i18n="plFeature3Title"></h3>
+                            <p data-i18n="plFeature3Description"></p>
+                        </li>
+                        <li class="reveal">
+                            <span class="mono">04</span>
+                            <h3 data-i18n="plFeature4Title"></h3>
+                            <p data-i18n="plFeature4Description"></p>
+                        </li>
+                </ol>
+            </div>
+        </section>
+
+        <section class="gallery">
+            <div class="container gallery-head reveal">
+                <p class="mono" data-i18n="plScreenshots"></p>
+                <h2 class="display" data-i18n="plScreenshotsDescription"></h2>
+            </div>
+            <div class="shots portrait">
+                <div><img src="/images/paintleon/fr/1.webp" data-i18n-src="/images/paintleon/{lang}/1.webp" alt="Screenshot 1" loading="lazy"></div>
+                <div><img src="/images/paintleon/fr/2.webp" data-i18n-src="/images/paintleon/{lang}/2.webp" alt="Screenshot 2" loading="lazy"></div>
+                <div><img src="/images/paintleon/fr/3.webp" data-i18n-src="/images/paintleon/{lang}/3.webp" alt="Screenshot 3" loading="lazy"></div>
+                <div><img src="/images/paintleon/fr/4.webp" data-i18n-src="/images/paintleon/{lang}/4.webp" alt="Screenshot 4" loading="lazy"></div>
+                <div><img src="/images/paintleon/fr/5.webp" data-i18n-src="/images/paintleon/{lang}/5.webp" alt="Screenshot 5" loading="lazy"></div>
+            </div>
+        </section>
+
+        <section class="stage press-start theme-pl">
+            <div class="aurora"></div>
+            <div class="container">
+                <h2 class="display reveal" data-i18n="plCTATitle"></h2>
+                <p class="reveal" data-i18n="plCTADescription"></p>
+                <div class="reveal">
+                    <div class="store-buttons">
+                        <a class="store-btn" href="https://apps.apple.com/app/id6836094113"><small data-i18n="storeApple">Télécharger dans l'</small><strong>App Store</strong></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p data-i18n="rights">© 2026 Level Hit — Tous droits réservés</p>
+            <div class="footer-links">
+                <a href="/terms-of-service.html" data-i18n="terms">Conditions générales d'utilisation</a>
+                <a href="/privacy-policy.html" data-i18n="privacy">Politique de confidentialité</a>
+                <a href="/legal-notice.html" data-i18n="legal">Mentions légales</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/js/script.js"></script>
+</body>
+
+</html>
