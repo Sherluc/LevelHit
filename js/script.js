@@ -21,7 +21,47 @@ const translations = {
         rpbScreenshots: "Aperçu",
         rpbScreenshotsDescription: "Des visuels soignés pour une expérience unique",
         rpbCTATitle: "Prêt à jouer ?",
-        rpbCTADescription: "Disponible maintenant"
+        rpbCTADescription: "Disponible maintenant",
+        navGames: "Jeux",
+        navStudio: "Studio",
+        navContact: "Contact",
+        storeApple: "Télécharger dans l'",
+        storeGoogle: "Disponible sur",
+        homeNewBadge: "Nouveau jeu",
+        homeHeroCta: "Découvrir le jeu",
+        homeGamesTitle: "Nos jeux",
+        homeGamesLead: "Des jeux mobiles gratuits, faciles à prendre en main et difficiles à lâcher.",
+        featured: "À la une",
+        seeGame: "Voir le jeu",
+        backHome: "← Tous nos jeux",
+        genreRpb: "Puzzle de bulles",
+        rpbShort: "Fais tomber des bulles, enchaîne des combos monstrueux et pulvérise ton meilleur score.",
+        hudSelect: "Choisis ton jeu",
+        levelHint: "← → pour changer de jeu",
+        levelHintTouch: "Glisse ou touche un jeu",
+        creditsHead: "— Crédits —",
+        roleStudio: "Studio",
+        roleGames: "Jeux",
+        rolePlatforms: "Plateformes",
+        roleLanguages: "Langues",
+        rolePrice: "Prix",
+        valuePrice: "100 % gratuit",
+        roleContact: "Contact",
+        theEnd: "Merci d'avoir joué",
+        backMenu: "◀ Menu",
+        studioTitleA: "Là où les rêves",
+        studioTitleB: "passent au niveau supérieur.",
+        heroPresents: "Level Hit présente",
+        burstNew: "Nouveau !",
+        burstFree: "Gratuit !",
+        studioText1: "Level Hit est un studio indépendant de jeux mobiles pour iOS et Android, né d'un rêve de longue date : faire des jeux.",
+        studioText2: "Ici, les idées deviennent réalité.",
+        statGames: "Jeux disponibles",
+        statPlatforms: "Plateformes",
+        statFree: "Gratuits",
+        statLangs: "Langues",
+        contactTitle: "Parlons-en",
+        contactText: "Une question, un partenariat ou un retour sur nos jeux ? Écris-nous."
     },
     en: {
         welcome: "Welcome",
@@ -44,7 +84,47 @@ const translations = {
         rpbScreenshots: "Sneak peek",
         rpbScreenshotsDescription: "Carefully crafted visuals for a unique experience",
         rpbCTATitle: "Ready to play?",
-        rpbCTADescription: "Available now"
+        rpbCTADescription: "Available now",
+        navGames: "Games",
+        navStudio: "Studio",
+        navContact: "Contact",
+        storeApple: "Download on the",
+        storeGoogle: "Get it on",
+        homeNewBadge: "New game",
+        homeHeroCta: "Discover the game",
+        homeGamesTitle: "Our games",
+        homeGamesLead: "Free mobile games that are easy to pick up and hard to put down.",
+        featured: "Featured",
+        seeGame: "See the game",
+        backHome: "← All our games",
+        genreRpb: "Bubble puzzle",
+        rpbShort: "Drop bubbles, chain massive combos and beat your high score.",
+        hudSelect: "Select your game",
+        levelHint: "← → to switch game",
+        levelHintTouch: "Swipe or tap a game",
+        creditsHead: "— Credits —",
+        roleStudio: "Studio",
+        roleGames: "Games",
+        rolePlatforms: "Platforms",
+        roleLanguages: "Languages",
+        rolePrice: "Price",
+        valuePrice: "100% free",
+        roleContact: "Contact",
+        theEnd: "Thanks for playing",
+        backMenu: "◀ Menu",
+        studioTitleA: "Where dreams",
+        studioTitleB: "level up.",
+        heroPresents: "Level Hit presents",
+        burstNew: "New!",
+        burstFree: "Free!",
+        studioText1: "Level Hit is an independent mobile game studio for iOS and Android, born from a long-held dream: making games.",
+        studioText2: "Here, ideas become reality.",
+        statGames: "Games available",
+        statPlatforms: "Platforms",
+        statFree: "Free to play",
+        statLangs: "Languages",
+        contactTitle: "Let's talk",
+        contactText: "A question, a partnership or feedback on our games? Write to us."
     },
 };
 
@@ -66,6 +146,11 @@ function applyLanguage(lang) {
         const key = el.getAttribute('data-i18n');
         el.innerText = translations[lang][key];
     });
+    document.querySelectorAll('[data-i18n-src]').forEach(el => {
+        el.src = el.getAttribute('data-i18n-src').replace('{lang}', lang);
+    });
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-lang]').forEach(b => b.classList.toggle('is-active', b.dataset.lang === lang));
     if (document.getElementById('langMenu')) {
         document.getElementById('langMenu').style.display = 'none';
     }
@@ -86,9 +171,89 @@ window.addEventListener('scroll', () => {
     lastScroll = current;
 });
 
-window.onclick = function (e) { if (!e.target.closest('.lang-container')) { document.getElementById('langMenu').style.display = 'none' } }
+window.onclick = function (e) { if (!e.target.closest('.lang-container')) { const m = document.getElementById('langMenu'); if (m) m.style.display = 'none' } }
 
 window.addEventListener('DOMContentLoaded', () => {
     const savedLang = localStorage.getItem('siteLang') || 'fr';
     applyLanguage(savedLang);
+    initLevelSelect();
+    initReveal();
+    initParallax();
 });
+
+// Home page: one "level" per game, switched with the level-select bar,
+// the arrow keys, a swipe, or a #game-slug in the URL.
+function initLevelSelect() {
+    const stages = [...document.querySelectorAll('[data-stage]')];
+    const buttons = [...document.querySelectorAll('[data-level]')];
+    if (!stages.length) return;
+    const dots = [...document.querySelectorAll('.pager i')];
+    let current = 0;
+
+    function select(i, updateHash) {
+        current = (i + stages.length) % stages.length;
+        stages.forEach((s, n) => s.classList.toggle('is-active', n === current));
+        buttons.forEach((b, n) => {
+            b.classList.toggle('is-active', n === current);
+            b.setAttribute('aria-pressed', n === current);
+        });
+        dots.forEach((d, n) => d.classList.toggle('is-active', n === current));
+        if (updateHash) history.replaceState(null, '', '#' + stages[current].id);
+    }
+
+    buttons.forEach((b, n) => b.addEventListener('click', () => select(n, true)));
+    document.querySelectorAll('[data-step]').forEach(a =>
+        a.addEventListener('click', () => select(current + Number(a.dataset.step), true)));
+
+    document.addEventListener('keydown', e => {
+        if (e.target.closest('input, textarea')) return;
+        const stageTop = document.getElementById('games').getBoundingClientRect();
+        if (stageTop.bottom < 0 || stageTop.top > window.innerHeight) return;
+        if (e.key === 'ArrowRight') select(current + 1, true);
+        if (e.key === 'ArrowLeft') select(current - 1, true);
+    });
+
+    let startX = null;
+    const area = document.querySelector('.stages');
+    area.addEventListener('touchstart', e => { startX = e.touches[0].clientX; }, { passive: true });
+    area.addEventListener('touchend', e => {
+        if (startX === null) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        if (Math.abs(dx) > 60) select(current + (dx < 0 ? 1 : -1), true);
+        startX = null;
+    });
+
+    const fromHash = stages.findIndex(s => '#' + s.id === location.hash);
+    select(fromHash >= 0 ? fromHash : 0, false);
+}
+
+// Fade sections in as they scroll into view
+function initReveal() {
+    const items = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { items.forEach(el => el.classList.add('visible')); return; }
+    const io = new IntersectionObserver(entries => entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); io.unobserve(entry.target); }
+    }), { threshold: 0.15 });
+    items.forEach(el => io.observe(el));
+}
+
+// Screenshots lean slightly toward the mouse
+function initParallax() {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (!window.matchMedia('(pointer: fine)').matches) return;
+    document.querySelectorAll('.stage').forEach(stage => {
+        const visual = stage.querySelector('.stage-visual');
+        if (!visual) return;
+        stage.addEventListener('mousemove', e => {
+            const r = stage.getBoundingClientRect();
+            const x = (e.clientX - r.left) / r.width - 0.5;
+            const y = (e.clientY - r.top) / r.height - 0.5;
+            visual.style.setProperty('--ry', (x * 10).toFixed(2) + 'deg');
+            visual.style.setProperty('--rx', (-y * 8).toFixed(2) + 'deg');
+        });
+        stage.addEventListener('mouseleave', () => {
+            visual.style.setProperty('--ry', '0deg');
+            visual.style.setProperty('--rx', '0deg');
+        });
+    });
+}

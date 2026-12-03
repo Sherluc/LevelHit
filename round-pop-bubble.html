@@ -3,114 +3,127 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Round Pop Bubble</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/css/index-v2.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Round Pop Bubble — Level Hit</title>
+    <meta name="description" content="Round Pop Bubble : fais tomber des bulles, enchaîne des combos et pulvérise ton meilleur score.">
+    <meta name="theme-color" content="#110e1c">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+    <link rel="preload" href="/fonts/display-black.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="/css/site.css">
 </head>
 
-<body>
+<body class="theme-rpb">
     <header id="mainHeader">
-        <a href="/index.html">
-            <button class="title">Level Hit</button>
-        </a>
-        <div class="header-buttons">
-            <div class="lang-container">
-                <button class="circle-btn" onclick="toggleLang()" id="currentLang">FR</button>
-                <div class="lang-dropdown" id="langMenu">
-                    <button onclick="setLanguage('fr')">Français</button>
-                    <button onclick="setLanguage('en')">English</button>
+        <div class="container hud">
+            <a class="hud-logo" href="/index.html"><img src="/images/levelhit-logo.webp" alt="Level Hit"></a>
+            <div class="hud-status mono"><span class="dot"></span>Round Pop Bubble</div>
+            <div class="hud-right">
+                <a class="hud-link mono" href="/index.html#games" data-i18n="navGames">Jeux</a>
+                <a class="hud-link mono" href="/index.html#studio" data-i18n="navStudio">Studio</a>
+                <a class="hud-link mono" href="/index.html#contact" data-i18n="navContact">Contact</a>
+                <div class="lang-switch" role="group" aria-label="Language">
+                    <button data-lang="fr" onclick="setLanguage('fr')">FR</button>
+                    <button data-lang="en" onclick="setLanguage('en')">EN</button>
                 </div>
             </div>
         </div>
     </header>
 
-    <section id="section1">
-        <div class="section-inner">
-            <h1 data-i18n="goRoundPopBubble"></h1>
-            <p class="tagline" data-i18n="rpbDescription"></p>
-
-            <img src="/images/1_menu.webp" alt="Game screenshot 1" class="game-image">
-
-            <div class="scroll-hint" aria-hidden="true">
-                <span></span><span></span><span></span>
-            </div>
-        </div>
-    </section>
-
-    <section id="section2">
-        <div class="section-inner">
-            <h2 data-i18n="rpbFeatureTitle"></h2>
-            <p class="body-text" data-i18n="rpbFeatureDescription"></p>
-
-            <div class="cards">
-                <div class="card">
-                    <span class="card-icon">🎮</span>
-                    <div class="card-label" data-i18n="rpbFeature1Title"></div>
-                    <div class="card-desc" data-i18n="rpbFeature1Description"></div>
+    <main>
+        <section class="stage single theme-rpb">
+            <div class="aurora"></div>
+            <div class="container stage-inner">
+                <div class="stage-text">
+                    <p class="stage-label mono"><a class="back-menu" href="/index.html#games" data-i18n="backMenu">◀ Menu</a></p>
+                    <h1 class="stage-title display">Round Pop Bubble</h1>
+                    <p class="stage-genre mono" data-i18n="genreRpb"></p>
+                    <p class="stage-desc" data-i18n="rpbDescription"></p>
+                    <div class="store-buttons">
+                        <a class="store-btn" href="https://apps.apple.com/app/round-pop-bubble/id6760675980"><small data-i18n="storeApple">Télécharger dans l'</small><strong>App Store</strong></a>
+                        <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.levelhit.roundpopbubble"><small data-i18n="storeGoogle">Disponible sur</small><strong>Google Play</strong></a>
+                    </div>
                 </div>
-                <div class="card">
-                    <span class="card-icon">🎯</span>
-                    <div class="card-label" data-i18n="rpbFeature2Title"></div>
-                    <div class="card-desc" data-i18n="rpbFeature2Description"></div>
-                </div>
-                <div class="card">
-                    <span class="card-icon">🎨</span>
-                    <div class="card-label" data-i18n="rpbFeature3Title"></div>
-                    <div class="card-desc" data-i18n="rpbFeature3Description"></div>
-                </div>
-                <div class="card">
-                    <span class="card-icon">🤼</span>
-                    <div class="card-label" data-i18n="rpbFeature4Title"></div>
-                    <div class="card-desc" data-i18n="rpbFeature4Description"></div>
+                <div class="stage-visual portrait">
+                    <div class="screen main float"><img src="/images/1_menu.webp" alt="Round Pop Bubble"></div>
+                    <div class="screen sub float delay"><img src="/images/3_game.webp" alt=""></div>
                 </div>
             </div>
+        </section>
 
-            <div class="scroll-hint" style="margin-top:32px" aria-hidden="true">
-                <span></span><span></span><span></span>
+        <section class="pause">
+            <div class="container pause-grid">
+                <div class="pause-head reveal">
+                    <p class="mono">❚❚ <span data-i18n="rpbFeatureTitle"></span></p>
+                    <h2 class="display" data-i18n="rpbFeatureDescription"></h2>
+                </div>
+                <ol class="menu-list">
+                        <li class="reveal">
+                            <span class="mono">01</span>
+                            <h3 data-i18n="rpbFeature1Title"></h3>
+                            <p data-i18n="rpbFeature1Description"></p>
+                        </li>
+                        <li class="reveal">
+                            <span class="mono">02</span>
+                            <h3 data-i18n="rpbFeature2Title"></h3>
+                            <p data-i18n="rpbFeature2Description"></p>
+                        </li>
+                        <li class="reveal">
+                            <span class="mono">03</span>
+                            <h3 data-i18n="rpbFeature3Title"></h3>
+                            <p data-i18n="rpbFeature3Description"></p>
+                        </li>
+                        <li class="reveal">
+                            <span class="mono">04</span>
+                            <h3 data-i18n="rpbFeature4Title"></h3>
+                            <p data-i18n="rpbFeature4Description"></p>
+                        </li>
+                </ol>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="section3">
-        <div class="section-inner">
-            <h2 data-i18n="rpbScreenshots"></h2>
-            <p class="body-text" style="margin-bottom:24px" data-i18n="rpbScreenshotsDescription"></p>
-
-            <div class="screenshots">
-                <div class="screenshot"><img src="/images/4_game_with_text.webp" alt="Screenshot 1"></div>
-                <div class="screenshot"><img src="/images/7_game_level.webp" alt="Screenshot 2"></div>
-                <div class="screenshot"><img src="/images/5_game_with_text.webp" alt="Screenshot 3"></div>
-                <div class="screenshot"><img src="/images/6_game_quick_with_text.webp" alt="Screenshot 4"></div>
-                <div class="screenshot"><img src="/images/8_game_level_with_text.webp" alt="Screenshot 5"></div>
-                <div class="screenshot"><img src="/images/9_game_multi_with_text.webp" alt="Screenshot 6"></div>
+        <section class="gallery">
+            <div class="container gallery-head reveal">
+                <p class="mono" data-i18n="rpbScreenshots"></p>
+                <h2 class="display" data-i18n="rpbScreenshotsDescription"></h2>
             </div>
-
-            <div class="scroll-hint" style="margin-top:32px" aria-hidden="true">
-                <span></span><span></span><span></span>
+            <div class="shots portrait">
+                <div><img src="/images/4_game_with_text.webp" alt="Screenshot 1" loading="lazy"></div>
+                <div><img src="/images/7_game_level.webp" alt="Screenshot 2" loading="lazy"></div>
+                <div><img src="/images/5_game_with_text.webp" alt="Screenshot 3" loading="lazy"></div>
+                <div><img src="/images/6_game_quick_with_text.webp" alt="Screenshot 4" loading="lazy"></div>
+                <div><img src="/images/8_game_level_with_text.webp" alt="Screenshot 5" loading="lazy"></div>
+                <div><img src="/images/9_game_multi_with_text.webp" alt="Screenshot 6" loading="lazy"></div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="section4">
-        <div class="section-inner">
-            <h2 data-i18n="rpbCTATitle"></h2>
-            <p class="body-text" style="margin-bottom:24px" data-i18n="rpbCTADescription"></p>
-
-            <div class="badges">
-                <a class="badge" href="https://apps.apple.com/app/round-pop-bubble/id6760675980">App Store</a>
-                <a class="badge" href="https://play.google.com/store/apps/details?id=com.levelhit.roundpopbubble">Play Store</a>
+        <section class="stage press-start theme-rpb">
+            <div class="aurora"></div>
+            <div class="container">
+                <h2 class="display reveal" data-i18n="rpbCTATitle"></h2>
+                <p class="reveal" data-i18n="rpbCTADescription"></p>
+                <div class="reveal">
+                    <div class="store-buttons">
+                        <a class="store-btn" href="https://apps.apple.com/app/round-pop-bubble/id6760675980"><small data-i18n="storeApple">Télécharger dans l'</small><strong>App Store</strong></a>
+                        <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.levelhit.roundpopbubble"><small data-i18n="storeGoogle">Disponible sur</small><strong>Google Play</strong></a>
+                    </div>
+                </div>
             </div>
-        </div>
+        </section>
+    </main>
 
-        <footer>
+    <footer class="site-footer">
+        <div class="container footer-inner">
             <p data-i18n="rights">© 2026 Level Hit — Tous droits réservés</p>
             <div class="footer-links">
                 <a href="/terms-of-service.html" data-i18n="terms">Conditions générales d'utilisation</a>
                 <a href="/privacy-policy.html" data-i18n="privacy">Politique de confidentialité</a>
                 <a href="/legal-notice.html" data-i18n="legal">Mentions légales</a>
             </div>
-        </footer>
-    </section>
+        </div>
+    </footer>
 
     <script src="/js/script.js"></script>
 </body>

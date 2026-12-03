@@ -3,41 +3,113 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Level Hit</title>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="/css/index-v2.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Level Hit — Studio de jeux mobiles</title>
+    <meta name="description" content="Level Hit, studio indépendant de jeux mobiles : Round Pop Bubble.">
+    <meta name="theme-color" content="#110e1c">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+    <link rel="preload" href="/fonts/display-black.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="/css/site.css">
 </head>
 
 <body>
     <header id="mainHeader">
-        <a href="/index.html">
-            <button class="title">Level Hit</button>
-        </a>
-        <div class="header-buttons">
-            <div class="lang-container">
-                <button class="circle-btn" onclick="toggleLang()" id="currentLang">FR</button>
-                <div class="lang-dropdown" id="langMenu">
-                    <button onclick="setLanguage('fr')">Français</button>
-                    <button onclick="setLanguage('en')">English</button>
+        <div class="container hud">
+            <a class="hud-logo" href="/index.html"><img src="/images/levelhit-logo.webp" alt="Level Hit"></a>
+            <div class="hud-status mono"><span class="dot"></span><span data-i18n="hudSelect">Choisis ton jeu</span><span class="pager" aria-hidden="true"><i class="is-active"></i></span></div>
+            <div class="hud-right">
+                <a class="hud-link mono" href="/index.html#games" data-i18n="navGames">Jeux</a>
+                <a class="hud-link mono" href="/index.html#studio" data-i18n="navStudio">Studio</a>
+                <a class="hud-link mono" href="/index.html#contact" data-i18n="navContact">Contact</a>
+                <div class="lang-switch" role="group" aria-label="Language">
+                    <button data-lang="fr" onclick="setLanguage('fr')">FR</button>
+                    <button data-lang="en" onclick="setLanguage('en')">EN</button>
                 </div>
             </div>
         </div>
     </header>
 
-    <section id="section1">
-        <div class="section-inner">
-            <a href="/round-pop-bubble.html"><button class="btn-orange" data-i18n="goRoundPopBubble">Round Pop Bubble</button></a>
-        </div>
+    <main>
+        <section id="games">
+            <div class="stages">
+            <article class="stage theme-rpb is-active" id="round-pop-bubble" data-stage>
+                <div class="aurora"></div>
+                <div class="container stage-inner">
+                    <div class="stage-text">
+                        
+                        <h2 class="stage-title display">Round Pop Bubble</h2>
+                        <p class="stage-genre mono" data-i18n="genreRpb"></p>
+                        <p class="stage-desc" data-i18n="rpbShort"></p>
+                        <div class="stage-actions">
+                            <a class="btn-start" href="/round-pop-bubble.html" data-i18n="seeGame">Voir le jeu</a>
+                            <div class="store-buttons">
+                                <a class="store-btn" href="https://apps.apple.com/app/round-pop-bubble/id6760675980"><small data-i18n="storeApple">Télécharger dans l'</small><strong>App Store</strong></a>
+                                <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.levelhit.roundpopbubble"><small data-i18n="storeGoogle">Disponible sur</small><strong>Google Play</strong></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stage-visual portrait">
+                        <div class="screen main float"><img src="/images/1_menu.webp" alt="Round Pop Bubble"></div>
+                        <div class="screen sub float delay"><img src="/images/3_game.webp" alt=""></div>
+                    </div>
+                </div>
+            </article>
+            </div>
 
-        <footer>
+            <nav class="level-select" aria-label="Level select">
+                <p class="container level-hint mono"><span class="hint-desktop" data-i18n="levelHint">← → pour changer de jeu</span><span class="hint-touch" data-i18n="levelHintTouch">Glisse ou touche un jeu</span></p>
+                <div class="container level-select-inner">
+                    <button class="level-arrow" data-step="-1" aria-label="Previous game">◀</button>
+                    <div class="levels">
+                <button class="level is-active" data-level="0" aria-controls="round-pop-bubble">
+                    <img src="/images/roundpopbubble/icon.webp" alt="">
+                    <span class="level-meta">
+                        <span class="mono" data-i18n="genreRpb"></span>
+                        <span class="level-name">Round Pop Bubble</span>
+                    </span>
+                </button>
+                    </div>
+                    <button class="level-arrow" data-step="1" aria-label="Next game">▶</button>
+                </div>
+            </nav>
+        </section>
+
+        <section class="credits" id="studio">
+            <div class="container">
+                <p class="credits-head mono reveal" data-i18n="navStudio">Studio</p>
+                <h2 class="credits-title display reveal"><span data-i18n="studioTitleA"></span> <span style="color:var(--yellow)" data-i18n="studioTitleB"></span></h2>
+                <p class="credits-intro reveal"><span data-i18n="studioText1"></span> <span data-i18n="studioText2"></span></p>
+
+                <div class="credits-list reveal">
+                    <div class="credit"><span class="mono" data-i18n="roleGames">Jeux</span><span class="credit-value credit-games"><a href="/round-pop-bubble.html">Round Pop Bubble</a></span></div>
+                    <div class="credit"><span class="mono" data-i18n="rolePlatforms">Plateformes</span><span class="credit-value"><span class="case">iOS</span> · Android</span></div>
+                    <div class="credit"><span class="mono" data-i18n="roleLanguages">Langues</span><span class="credit-value">Français · English</span></div>
+                    <div class="credit"><span class="mono" data-i18n="rolePrice">Prix</span><span class="credit-value" data-i18n="valuePrice">100 % gratuit</span></div>
+                </div>
+
+                <div class="credit-contact reveal" id="contact">
+                    <span class="mono" data-i18n="roleContact">Contact</span>
+                    <p data-i18n="contactText"></p>
+                    <a class="contact-mail" href="mailto:contact@levelhit.com">contact@levelhit.com</a>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
             <p data-i18n="rights">© 2026 Level Hit — Tous droits réservés</p>
             <div class="footer-links">
                 <a href="/terms-of-service.html" data-i18n="terms">Conditions générales d'utilisation</a>
                 <a href="/privacy-policy.html" data-i18n="privacy">Politique de confidentialité</a>
                 <a href="/legal-notice.html" data-i18n="legal">Mentions légales</a>
             </div>
-        </footer>
-    </section>
+        </div>
+    </footer>
 
     <script src="/js/script.js"></script>
 </body>
