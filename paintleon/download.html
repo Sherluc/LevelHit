@@ -100,7 +100,7 @@
         <div class="stores">
             <a class="store is-main" id="ios" href="https://apps.apple.com/app/id6836094113">App Store</a>
         </div>
-        <a class="site" id="site" href="/paintleon.html">Voir le jeu sur levelhit.com →</a>
+        <a class="site" id="site" href="/index.html">Voir tous nos jeux →</a>
     </main>
 
     <script>
@@ -111,8 +111,8 @@
 
         const lang = (localStorage.getItem('siteLang') || navigator.language || 'fr').slice(0, 2) === 'fr' ? 'fr' : 'en';
         const text = {
-            fr: { opening: 'Ouverture de {store}…', choose: 'Disponible sur l\'App Store (iPhone et iPad).', site: 'Voir le jeu sur levelhit.com →' },
-            en: { opening: 'Opening {store}…', choose: 'Available on the App Store (iPhone and iPad).', site: 'See the game on levelhit.com →' }
+            fr: { opening: 'Ouverture de {store}…', choose: 'Disponible sur l\'App Store (iPhone et iPad).', site: 'Voir tous nos jeux →' },
+            en: { opening: 'Opening {store}…', choose: 'Available on the App Store (iPhone and iPad).', site: 'See all our games →' }
         }[lang];
         document.documentElement.lang = lang;
         document.getElementById('site').textContent = text.site;

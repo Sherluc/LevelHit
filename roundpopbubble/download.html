@@ -101,7 +101,7 @@
             <a class="store" id="ios" href="https://apps.apple.com/app/round-pop-bubble/id6760675980">App Store</a>
             <a class="store" id="android" href="https://play.google.com/store/apps/details?id=com.levelhit.roundpopbubble">Google Play</a>
         </div>
-        <a class="site" id="site" href="/round-pop-bubble.html">Voir le jeu sur levelhit.com →</a>
+        <a class="site" id="site" href="/index.html">Voir tous nos jeux →</a>
     </main>
 
     <script>
@@ -113,8 +113,8 @@
 
         const lang = (localStorage.getItem('siteLang') || navigator.language || 'fr').slice(0, 2) === 'fr' ? 'fr' : 'en';
         const text = {
-            fr: { opening: 'Ouverture de {store}…', choose: 'Choisis ton store :', site: 'Voir le jeu sur levelhit.com →' },
-            en: { opening: 'Opening {store}…', choose: 'Choose your store:', site: 'See the game on levelhit.com →' }
+            fr: { opening: 'Ouverture de {store}…', choose: 'Choisis ton store :', site: 'Voir tous nos jeux →' },
+            en: { opening: 'Opening {store}…', choose: 'Choose your store:', site: 'See all our games →' }
         }[lang];
         document.documentElement.lang = lang;
         document.getElementById('site').textContent = text.site;
