@@ -2,33 +2,40 @@
 <html lang="fr">
 
 <head>
-    <meta name="robots" content="noindex">
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="robots" content="noindex">
     <title data-i18n="terms">Conditions Générales d'Utilisation</title>
-    <link rel="stylesheet" href="/css/index.css">
-    <link rel="stylesheet" href="/css/terms-of-service.css">
+    <meta name="theme-color" content="#110e1c">
+    <link rel="icon" href="/favicon.ico" sizes="48x48">
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="/images/favicon-192.png">
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png">
+    <link rel="preload" href="/fonts/display-black.woff" as="font" type="font/woff" crossorigin>
+    <link rel="stylesheet" href="/css/site.css">
+    <link rel="stylesheet" href="/css/legal.css">
 </head>
 
-<body>
+<body class="legal-page">
     <header id="mainHeader">
-        <a href="/index.html">
-            <button class="title">Level Hit</button>
-        </a>
-        <div class="header-buttons">
-            <div class="lang-container">
-                <button class="circle-btn" onclick="toggleLang()" id="currentLang">FR</button>
-                <div class="lang-dropdown" id="langMenu">
-                    <button onclick="setLanguageAndRedirect('fr', '/terms-of-service.html')">Français</button>
-                    <button onclick="setLanguageAndRedirect('en', '/terms-of-service.html')">English</button>
+        <div class="container hud">
+            <a class="hud-logo" href="/index.html"><img src="/images/levelhit-logo.webp" alt="Level Hit"></a>
+            <div class="hud-status mono"><span class="dot"></span><span data-i18n="terms">Conditions Générales d'Utilisation</span></div>
+            <div class="hud-right">
+                <a class="hud-link mono" href="/index.html#games" data-i18n="navGames">Jeux</a>
+                <a class="hud-link mono" href="/index.html#studio" data-i18n="navStudio">Studio</a>
+                <a class="hud-link mono" href="/index.html#contact" data-i18n="navContact">Contact</a>
+                <div class="lang-switch" role="group" aria-label="Language">
+                    <button data-lang="fr" onclick="setLanguageAndRedirect('fr', '/terms-of-service.html')">FR</button>
+                    <button data-lang="en" onclick="setLanguageAndRedirect('en', '/terms-of-service.html')">EN</button>
                 </div>
             </div>
         </div>
     </header>
-    <main>
-        <article class="terms-of-service">
+    <main class="legal-main">
+        <article class="legal terms-of-service">
 
-            <section>
+            <section class="legal-hero">
                 <h1>Conditions Générales d'Utilisation</h1>
                 <p><strong>Dernière mise à jour : 10 décembre 2026</strong><br>
                     Applicable : Monde entier | Public : 13 ans et plus</p>
@@ -187,12 +194,15 @@
 
         </article>
     </main>
-    <footer>
-        <p data-i18n="rights">© 2026 Level Hit — Tous droits réservés</p>
-        <div class="footer-links">
-            <a href="/terms-of-service.html" data-i18n="terms">Conditions générales d'utilisation</a>
-            <a href="/privacy-policy.html" data-i18n="privacy">Politique de confidentialité</a>
-            <a href="/legal-notice.html" data-i18n="legal">Mentions légales</a>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p data-i18n="rights">© 2026 Level Hit — Tous droits réservés</p>
+            <div class="footer-links">
+                <a href="/terms-of-service.html" data-i18n="terms">Conditions générales d'utilisation</a>
+                <a href="/privacy-policy.html" data-i18n="privacy">Politique de confidentialité</a>
+                <a href="/legal-notice.html" data-i18n="legal">Mentions légales</a>
+            </div>
         </div>
     </footer>
 

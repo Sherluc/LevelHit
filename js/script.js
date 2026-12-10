@@ -210,12 +210,31 @@ window.addEventListener('scroll', () => {
 window.onclick = function (e) { if (!e.target.closest('.lang-container')) { const m = document.getElementById('langMenu'); if (m) m.style.display = 'none' } }
 
 window.addEventListener('DOMContentLoaded', () => {
-    const savedLang = localStorage.getItem('siteLang') || 'fr';
+    // A page under /locales/<lang>/ is written in that language: follow it.
+    const pageLang = (location.pathname.match(/^\/locales\/(fr|en)\//) || [])[1];
+    if (pageLang) localStorage.setItem('siteLang', pageLang);
+    const savedLang = pageLang || localStorage.getItem('siteLang') || 'fr';
     applyLanguage(savedLang);
     initLevelSelect();
     initReveal();
     initParallax();
+    initLegalToc();
 });
+
+// Legal pages: highlight the table-of-contents entry of the section being read.
+function initLegalToc() {
+    const links = [...document.querySelectorAll('.legal > nav a[href^="#"]')];
+    if (!links.length || !('IntersectionObserver' in window)) return;
+    const byId = new Map(links.map(a => [a.getAttribute('href').slice(1), a]));
+    const io = new IntersectionObserver(entries => {
+        entries.forEach(e => {
+            if (!e.isIntersecting) return;
+            links.forEach(a => a.classList.remove('is-current'));
+            byId.get(e.target.id)?.classList.add('is-current');
+        });
+    }, { rootMargin: '-20% 0px -70% 0px' });
+    byId.forEach((a, id) => { const el = document.getElementById(id); if (el) io.observe(el); });
+}
 
 // Home page: one "level" per game, switched with the level-select bar,
 // the arrow keys, a swipe, or a #game-slug in the URL.

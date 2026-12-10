@@ -1,0 +1,279 @@
+/* Legal pages (terms, privacy, legal notice) in the site's dark game-menu style.
+   Loaded after site.css; the text itself stays in locales/{fr,en}/*.html. */
+
+.legal-main {
+    position: relative;
+    padding: 0 0 110px;
+    background:
+        radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1.5px) 0 0 / 22px 22px,
+        var(--ink);
+}
+
+.legal {
+    display: grid;
+    grid-template-columns: 250px minmax(0, 720px);
+    justify-content: center;
+    column-gap: 64px;
+    width: min(var(--max), 100% - 48px);
+    margin-inline: auto;
+}
+
+/* ── Hero: document tabs, title, date ──────────────────────────────────── */
+.legal-hero {
+    grid-column: 1 / -1;
+    position: relative;
+    margin: 0 calc(50% - 50vw) 56px;
+    padding: 56px calc(50vw - 50%) 48px;
+    background:
+        radial-gradient(60% 120% at 85% 0%, rgba(255, 61, 127, 0.22), transparent 60%),
+        radial-gradient(50% 120% at 10% 100%, rgba(34, 195, 238, 0.16), transparent 60%),
+        var(--ink-2);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+}
+
+.legal-hero::after {
+    /* perspective grid floor, as on the game stages */
+    content: '';
+    position: absolute;
+    inset: auto -20% -40% -20%;
+    height: 70%;
+    background:
+        linear-gradient(rgba(34, 195, 238, 0.22) 1px, transparent 1px) 0 0 / 56px 56px,
+        linear-gradient(90deg, rgba(34, 195, 238, 0.22) 1px, transparent 1px) 0 0 / 56px 56px;
+    transform: perspective(500px) rotateX(62deg);
+    transform-origin: top;
+    -webkit-mask-image: linear-gradient(transparent, #000 60%);
+    mask-image: linear-gradient(transparent, #000 60%);
+    pointer-events: none;
+}
+
+.legal-hero > * {
+    position: relative;
+    z-index: 1;
+    max-width: 1034px;
+    margin-inline: auto;
+}
+
+.legal-hero h1 {
+    font-family: var(--display);
+    font-size: clamp(40px, 5.4vw, 72px);
+    line-height: 0.95;
+    text-transform: uppercase;
+}
+
+.legal-hero p {
+    margin-top: 18px;
+    font-size: 15px;
+    color: rgba(255, 255, 255, 0.65);
+}
+
+.legal-hero p strong {
+    display: inline-block;
+    margin-bottom: 6px;
+    padding: 5px 10px 4px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: var(--cyan);
+    border-radius: 6px;
+}
+
+/* ── Table of contents (sticky on wide screens) ─────────────────────────── */
+.legal > nav {
+    grid-column: 1;
+    grid-row: 2 / span 30;
+    align-self: start;
+    position: sticky;
+    top: calc(var(--hud-h) + 24px);
+    padding: 20px 18px;
+    background: var(--ink-2);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+}
+
+.legal > nav h2 {
+    margin-bottom: 12px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--yellow);
+}
+
+.legal > nav ol {
+    list-style: none;
+    counter-reset: toc;
+}
+
+.legal > nav li {
+    counter-increment: toc;
+}
+
+.legal > nav a {
+    display: grid;
+    grid-template-columns: 26px 1fr;
+    padding: 6px 8px;
+    font-size: 14px;
+    line-height: 1.35;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.7);
+    border-radius: 8px;
+    transition: color 0.15s, background 0.15s;
+}
+
+.legal > nav a::before {
+    content: counter(toc, decimal-leading-zero);
+    font-family: var(--mono);
+    font-size: 11px;
+    line-height: 1.75;
+    color: rgba(255, 255, 255, 0.35);
+}
+
+.legal > nav a:hover {
+    color: var(--white);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.legal > nav a.is-current {
+    color: var(--ink);
+    background: var(--white);
+}
+
+.legal > nav a.is-current::before {
+    color: var(--pink);
+}
+
+/* ── Sections ──────────────────────────────────────────────────────────── */
+.legal > section:not(.legal-hero) {
+    grid-column: 2;
+    padding: 34px 0 38px;
+    border-top: 2px solid rgba(255, 255, 255, 0.1);
+}
+
+.legal > nav + section:not(.legal-hero) {
+    border-top: none;
+    padding-top: 0;
+}
+
+.legal section h2 {
+    margin-bottom: 18px;
+    font-family: var(--display);
+    font-size: clamp(26px, 2.6vw, 32px);
+    line-height: 1;
+    text-transform: uppercase;
+}
+
+.legal section p,
+.legal section li,
+.legal section address {
+    font-size: 16px;
+    line-height: 1.7;
+    color: rgba(255, 255, 255, 0.82);
+}
+
+.legal section p + p,
+.legal section p + ul,
+.legal section ul + p,
+.legal section address + p,
+.legal section p + address {
+    margin-top: 14px;
+}
+
+.legal section strong {
+    color: var(--white);
+}
+
+.legal section ul {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+}
+
+.legal section li {
+    position: relative;
+    padding-left: 22px;
+}
+
+.legal section li::before {
+    content: '▶';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    font-size: 9px;
+    color: var(--pink);
+}
+
+.legal > section:not(.legal-hero) a {
+    color: var(--cyan);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+}
+
+.legal > section:not(.legal-hero) a:hover {
+    color: var(--yellow);
+}
+
+.legal address {
+    font-style: normal;
+    margin-top: 14px;
+    padding: 16px 20px;
+    background: var(--ink-2);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    border-left: 4px solid var(--yellow);
+    border-radius: 12px;
+}
+
+.legal section em {
+    color: var(--yellow);
+    font-style: normal;
+}
+
+/* ── Responsive ────────────────────────────────────────────────────────── */
+@media (max-width: 1020px) {
+    .legal {
+        grid-template-columns: minmax(0, 720px);
+    }
+
+    .legal > nav,
+    .legal > section:not(.legal-hero) {
+        grid-column: 1;
+    }
+
+    .legal > nav {
+        grid-row: auto;
+        position: static;
+        margin-bottom: 40px;
+    }
+
+    .legal > nav ol {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0 8px;
+    }
+}
+
+@media (max-width: 760px) {
+    .legal-hero {
+        padding-top: 40px;
+        padding-bottom: 36px;
+        margin-bottom: 36px;
+    }
+
+    .legal > nav ol {
+        grid-template-columns: 1fr;
+    }
+
+    .legal section p,
+    .legal section li,
+    .legal section address {
+        font-size: 15px;
+    }
+}
