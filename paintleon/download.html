@@ -98,26 +98,28 @@
         <h1>Paintleon</h1>
         <p class="status" id="status"></p>
         <div class="stores">
-            <a class="store is-main" id="ios" href="https://apps.apple.com/app/id6836094113">App Store</a>
+            <a class="store" id="ios" href="https://apps.apple.com/app/id6836094113">App Store</a>
+            <a class="store" id="android" href="https://play.google.com/store/apps/details?id=com.levelhit.paintleon">Google Play</a>
         </div>
         <a class="site" id="site" href="/index.html">Voir tous nos jeux →</a>
     </main>
 
     <script>
-        // Paintleon download link: sends Apple devices to the App Store, and leaves a
-        // real page behind with a manual button. Not on Google Play yet.
+        // Paintleon download link: sends the phone to its store, and leaves
+        // a real page behind with manual buttons in case it did not open.
         const ua = navigator.userAgent;
         const isIOS = /iPhone|iPad|iPod|Macintosh/.test(ua);
+        const isAndroid = /Android/.test(ua);
 
         const lang = (localStorage.getItem('siteLang') || navigator.language || 'fr').slice(0, 2) === 'fr' ? 'fr' : 'en';
         const text = {
-            fr: { opening: 'Ouverture de {store}…', choose: 'Disponible sur l\'App Store (iPhone et iPad).', site: 'Voir tous nos jeux →' },
-            en: { opening: 'Opening {store}…', choose: 'Available on the App Store (iPhone and iPad).', site: 'See all our games →' }
+            fr: { opening: 'Ouverture de {store}…', choose: 'Choisis ton store :', site: 'Voir tous nos jeux →' },
+            en: { opening: 'Opening {store}…', choose: 'Choose your store:', site: 'See all our games →' }
         }[lang];
         document.documentElement.lang = lang;
         document.getElementById('site').textContent = text.site;
 
-        const target = isIOS ? document.getElementById('ios') : null;
+        const target = isIOS ? document.getElementById('ios') : isAndroid ? document.getElementById('android') : null;
         const status = document.getElementById('status');
 
         if (target) {
