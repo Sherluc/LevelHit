@@ -60,6 +60,7 @@
 }
 
 /* Per-game palettes: a "level" each */
+.theme-crs { --bg: #0e0820; --sky: #2a0f55; --pop: #ff3d7f; --pop-2: #22c3ee; --grid: rgba(34, 195, 238, 0.28); --ghost: rgba(255, 61, 127, 0.07); }
 .theme-pl  { --bg: #0b0b22; --sky: #1d1c5c; --pop: #7c7cff; --pop-2: #ffcd2e; --grid: rgba(124, 124, 255, 0.28); --ghost: rgba(124, 124, 255, 0.08); }
 .theme-rpb { --bg: #120818; --sky: #44123f; --pop: #ff8a1f; --pop-2: #ff3d7f; --grid: rgba(255, 138, 31, 0.28); --ghost: rgba(255, 138, 31, 0.08); }
 

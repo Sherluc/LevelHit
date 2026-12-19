@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Level Hit — Studio de jeux mobiles</title>
-    <meta name="description" content="Level Hit, studio indépendant de jeux mobiles : Paintleon, Round Pop Bubble.">
+    <meta name="description" content="Level Hit, studio indépendant de jeux mobiles : Paintleon, Crazy Robots Slayer, Round Pop Bubble.">
     <meta name="theme-color" content="#110e1c">
     <link rel="icon" href="/favicon.ico" sizes="48x48">
     <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png">
@@ -19,7 +19,7 @@
     <header id="mainHeader">
         <div class="container hud">
             <a class="hud-logo" href="/index.html"><img src="/images/levelhit-logo.webp" alt="Level Hit"></a>
-            <div class="hud-status mono"><span class="dot"></span><span data-i18n="hudSelect">Choisis ton jeu</span><span class="pager" aria-hidden="true"><i class="is-active"></i><i></i></span></div>
+            <div class="hud-status mono"><span class="dot"></span><span data-i18n="hudSelect">Choisis ton jeu</span><span class="pager" aria-hidden="true"><i class="is-active"></i><i></i><i></i></span></div>
             <div class="hud-right">
                 <a class="hud-link mono" href="/index.html#games" data-i18n="navGames">Jeux</a>
                 <a class="hud-link mono" href="/index.html#studio" data-i18n="navStudio">Studio</a>
@@ -54,6 +54,27 @@
                     <div class="stage-visual portrait">
                         <div class="screen main float"><img src="/images/paintleon/hero.webp" alt="Paintleon"></div>
                         <div class="screen sub float delay"><img src="/images/paintleon/alt.webp" alt=""></div>
+                    </div>
+                </div>
+            </article>
+            <article class="stage theme-crs" id="crazy-robots-slayer" data-stage>
+                <div class="aurora"></div>
+                <div class="container stage-inner">
+                    <div class="stage-text">
+                        <h2 class="stage-name"><img class="stage-logo" src="/images/crazyrobotsslayer/logo.webp" alt="Crazy Robots Slayer"></h2>
+                        <p class="stage-genre mono" data-i18n="genreCrs"></p>
+                        <p class="stage-desc" data-i18n="crsShort"></p>
+                        <div class="stage-actions">
+                            <a class="btn-start" href="/crazy-robots-slayer.html" data-i18n="seeGame">Voir le jeu</a>
+                            <div class="store-buttons">
+                                <a class="store-btn" href="https://apps.apple.com/app/id6837501358"><small data-i18n="storeApple">Télécharger dans l'</small><strong>App Store</strong></a>
+                                <a class="store-btn" href="https://play.google.com/store/apps/details?id=com.levelhit.crazyrobotsslayer"><small data-i18n="storeGoogle">Disponible sur</small><strong>Google Play</strong></a>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="stage-visual landscape">
+                        <div class="screen main float"><img src="/images/crazyrobotsslayer/hero.webp" alt="Crazy Robots Slayer"></div>
+                        <div class="screen sub float delay"><img src="/images/crazyrobotsslayer/alt.webp" alt=""></div>
                     </div>
                 </div>
             </article>
@@ -93,7 +114,14 @@
                         <span class="level-name">Paintleon</span>
                     </span>
                 </button>
-                <button class="level" data-level="1" aria-controls="round-pop-bubble">
+                <button class="level" data-level="1" aria-controls="crazy-robots-slayer">
+                    <img src="/images/crazyrobotsslayer/icon.webp" alt="">
+                    <span class="level-meta">
+                        <span class="mono" data-i18n="genreCrs"></span>
+                        <span class="level-name">Crazy Robots Slayer</span>
+                    </span>
+                </button>
+                <button class="level" data-level="2" aria-controls="round-pop-bubble">
                     <img src="/images/roundpopbubble/icon.webp" alt="">
                     <span class="level-meta">
                         <span class="mono" data-i18n="genreRpb"></span>
@@ -113,7 +141,7 @@
                 <p class="credits-intro reveal"><span data-i18n="studioText1"></span> <span data-i18n="studioText2"></span></p>
 
                 <div class="credits-list reveal">
-                    <div class="credit"><span class="mono" data-i18n="roleGames">Jeux</span><span class="credit-value credit-games"><a href="/paintleon.html">Paintleon</a><a href="/round-pop-bubble.html">Round Pop Bubble</a></span></div>
+                    <div class="credit"><span class="mono" data-i18n="roleGames">Jeux</span><span class="credit-value credit-games"><a href="/paintleon.html">Paintleon</a><a href="/crazy-robots-slayer.html">Crazy Robots Slayer</a><a href="/round-pop-bubble.html">Round Pop Bubble</a></span></div>
                     <div class="credit"><span class="mono" data-i18n="rolePlatforms">Plateformes</span><span class="credit-value"><span class="case">iOS</span> · Android</span></div>
                     <div class="credit"><span class="mono" data-i18n="roleLanguages">Langues</span><span class="credit-value">Français · English</span></div>
                     <div class="credit"><span class="mono" data-i18n="rolePrice">Prix</span><span class="credit-value" data-i18n="valuePrice">100 % gratuit</span></div>
